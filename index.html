@@ -14,7 +14,7 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:url" content="https://tuodominio.it">
+  <meta property="og:url" content="matrimoniomariannaepasquale.github.io">
 
   <!-- Font eleganti da Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,6 +54,10 @@
       overflow-y: auto;
       overflow-x: hidden;
       border-radius: 0;
+    }
+
+    .app-card.envelope-locked {
+      overflow: hidden;
     }
 
     /* Tablet e desktop */
@@ -658,7 +662,7 @@
 </head>
 <body>
 
-  <div class="app-card">
+  <div class="app-card envelope-locked">
 
     <!-- BANNER BROWSER INTEGRATO (WhatsApp, IG, FB, ecc.) -->
     <div class="inapp-banner" id="inAppBanner" role="region" aria-label="Apri nel browser">
@@ -984,6 +988,7 @@
       const envelope = document.getElementById('envelopeScreen');
       if (envelope && !envelope.classList.contains('opened')) {
         envelope.classList.add('opened');
+        envelope.closest('.app-card')?.classList.remove('envelope-locked');
       }
     }
 
