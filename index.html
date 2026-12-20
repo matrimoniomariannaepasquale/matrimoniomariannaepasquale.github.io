@@ -746,7 +746,11 @@
           Piazza Duomo, Sciacca (AG)<br>
           <em>Ore 15:30</em>
         </div>
-        <a href="https://maps.google.com/?q=Basilica+di+Maria+Santissima+del+Soccorso+Sciacca" target="_blank" rel="noopener noreferrer" class="map-btn">Apri Mappa Cerimonia</a>
+          <a href="https://maps.google.com/?q=Basilica+di+Maria+Santissima+del+Soccorso+Sciacca"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="map-btn native-map-link"
+            data-map-query="Basilica di Maria Santissima del Soccorso, Piazza Duomo, Sciacca (AG)">Apri mappa</a>
       </div>
 
       <!-- RICEVIMENTO -->
@@ -758,7 +762,11 @@
           Contrada Verdura Inferiore, SS 115, Sciacca (AG)<br>
           <em>A seguire</em>
         </div>
-        <a href="https://maps.google.com/?q=Villa+dei+Paladini+Sciacca" target="_blank" rel="noopener noreferrer" class="map-btn">Apri Mappa Ricevimento</a>
+          <a href="https://maps.google.com/?q=Villa+dei+Paladini+Sciacca"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="map-btn native-map-link"
+            data-map-query="Villa dei Paladini, Contrada Verdura Inferiore, SS 115, Sciacca (AG)">Apri mappa</a>
       </div>
 
       <!-- CASA SPOSA -->
@@ -769,7 +777,11 @@
           Largo Sandro Pertini, 29<br>
           Cattolica Eraclea (AG)
         </div>
-        <a href="https://maps.google.com/?q=Largo+Sandro+Pertini+29+Cattolica+Eraclea" target="_blank" rel="noopener noreferrer" class="map-btn">Mappa Casa Sposa</a>
+          <a href="https://maps.google.com/?q=Largo+Sandro+Pertini+29+Cattolica+Eraclea"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="map-btn native-map-link"
+            data-map-query="Largo Sandro Pertini 29, Cattolica Eraclea (AG)">Apri mappa</a>
       </div>
 
       <!-- CASA SPOSO -->
@@ -783,8 +795,9 @@
         <a href="https://maps.app.goo.gl/s7ZpGmFxMbyDyt3J8"
            target="_blank"
            rel="noopener noreferrer"
-           class="map-btn">
-          Mappa Casa Sposo
+           class="map-btn native-map-link"
+           data-map-query="Villa Herné, Eraclea Minoa, Cattolica Eraclea (AG)">
+          Apri mappa
         </a>
       </div>
 
@@ -972,6 +985,32 @@
       });
 
       banner.classList.add('visible');
+    })();
+
+    // ===================================================
+    // APERTURA MAPPA NATIVA IN BASE AL DISPOSITIVO
+    // ===================================================
+    (function setupNativeMapLinks() {
+      const ua = navigator.userAgent || '';
+      const isAndroid = /Android/i.test(ua);
+      const isAppleMobile = /iPhone|iPad|iPod/i.test(ua) ||
+        (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+
+      if (!isAndroid && !isAppleMobile) return;
+
+      document.querySelectorAll('.native-map-link[data-map-query]').forEach((link) => {
+        const query = encodeURIComponent(link.dataset.mapQuery);
+        link.target = '_self';
+
+        if (isAndroid) {
+          // Android passa il link al sistema, che usa l'app mappe predefinita
+          // o mostra il selettore delle app disponibili.
+          link.href = `geo:0,0?q=${query}`;
+        } else {
+          // iOS apre Apple Maps tramite il link universale gestito dal sistema.
+          link.href = `https://maps.apple.com/?q=${query}`;
+        }
+      });
     })();
 
     // ===================================================
