@@ -214,15 +214,13 @@
       font: inherit;
       color: inherit;
       position: absolute;
-      top: 50%;
+      top: 66.67%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 110px;
-      height: 110px;
-      background: radial-gradient(circle, #2d4a3e 0%, #1a3328 100%);
-      border-radius: 50%;
-      border: 3px solid #14281f;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.25), inset 0 2px 5px rgba(255,255,255,0.2);
+      width: 140px;
+      height: 140px;
+      background: transparent;
+      border: none;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -232,29 +230,20 @@
       -webkit-user-select: none;
       user-select: none;
       -webkit-touch-callout: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease;
     }
 
-    .seal-inner {
+    .seal-image {
       pointer-events: none;
-      width: 88px;
-      height: 88px;
-      border: 1.5px solid #d4af37;
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: #d4af37;
-      font-family: 'Cinzel', serif;
-      font-size: 17pt;
-      font-weight: 600;
-      letter-spacing: 1px;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
     }
 
     .seal-button:hover {
-      transform: translate(-50%, -50%) scale(1.05);
-      box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+      transform: translate(-50%, -50%) scale(1.04);
     }
 
     .seal-hint {
@@ -541,16 +530,22 @@
       color: #1f2e27;
     }
 
-    .day-num.circled::before {
-      content: '';
+    .date-ring-label {
+      position: relative;
+      z-index: 1;
+    }
+
+    .wedding-rings {
       position: absolute;
-      width: 24px;
-      height: 24px;
-      border: 2px solid #5a7365;
-      border-radius: 50%;
       top: 50%;
       left: 50%;
-      transform: translate(-50%, -50%) rotate(-10deg);
+      z-index: 0;
+      width: 52px;
+      height: 38px;
+      overflow: visible;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 2px 1.5px rgba(73,49,7,0.55));
+      pointer-events: none;
     }
 
     .std-description {
@@ -688,9 +683,7 @@
                 class="seal-button"
                 id="sealButton"
                 aria-label="Apri l'invito">
-          <span class="seal-inner">
-            M | P
-          </span>
+          <img src="ceralacca.PNG" class="seal-image" alt="">
         </button>
 
         <div class="seal-hint">
@@ -818,7 +811,10 @@
             <div class="day-num">8</div>
             <div class="day-num">9</div>
             <div class="day-num">10</div>
-            <div class="day-num circled">11</div>
+            <div class="day-num circled">
+              <img src="wedding-rings.svg" class="wedding-rings" alt="" aria-hidden="true">
+              <span class="date-ring-label">11</span>
+            </div>
             <div class="day-num">12</div>
             <div class="day-num">13</div>
             <div class="day-num">14</div>
