@@ -535,26 +535,27 @@
     }
 
     .date-ring-label {
-  position: relative;
+  position: absolute;
   z-index: 2;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 17px;
-  height: 17px;
-
-  border-radius: 50%;
-  border: 1px solid #c5a45c;
-  background: rgba(250, 247, 237, 0.97);
+  top: 50%;
+  left: 32%;
+  transform: translate(-50%, -50%);
 
   color: #1f2e27;
-  font-size: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
   font-weight: 800;
   line-height: 1;
+  white-space: nowrap;
 
-  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  text-shadow:
+    0 0 2px #ffffff,
+    0 0 3px #ffffff;
 }
 
 .wedding-rings {
