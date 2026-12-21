@@ -535,22 +535,40 @@
     }
 
     .date-ring-label {
-      position: relative;
-      z-index: 1;
-    }
+  position: relative;
+  z-index: 2;
 
-    .wedding-rings {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      z-index: 0;
-      width: 52px;
-      height: 38px;
-      overflow: visible;
-      transform: translate(-50%, -50%);
-      filter: drop-shadow(0 2px 1.5px rgba(73,49,7,0.55));
-      pointer-events: none;
-    }
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 17px;
+  height: 17px;
+
+  border-radius: 50%;
+  border: 1px solid #c5a45c;
+  background: rgba(250, 247, 237, 0.97);
+
+  color: #1f2e27;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+}
+
+.wedding-rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+
+  width: 42px;
+  height: auto;
+
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
 
     .std-description {
       font-size: 8.5pt;
