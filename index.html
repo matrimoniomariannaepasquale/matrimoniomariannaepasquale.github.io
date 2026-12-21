@@ -535,18 +535,15 @@
     }
 
     .date-ring-label {
-  position: absolute;
+  position: relative;
   z-index: 2;
 
-  top: 50%;
-  left: 32%;
-  transform: translate(-50%, -50%);
 
   color: #1f2e27;
   font-family: 'Montserrat', sans-serif;
-  font-size: 9px;
-  font-weight: 800;
-  line-height: 1;
+  font-size: 8.5pt;
+  font-weight: 400;
+  line-height: normal;
   white-space: nowrap;
 
   background: transparent;
@@ -561,10 +558,10 @@
 .wedding-rings {
   position: absolute;
   top: 50%;
-  left: 50%;
+  left: calc(50% + 13px);
   z-index: 1;
 
-  width: 42px;
+  width: 58px;
   height: auto;
 
   transform: translate(-50%, -50%);
